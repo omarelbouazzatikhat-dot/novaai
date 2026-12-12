@@ -1,18 +1,20 @@
 const $ = id => document.getElementById(id);
-let history = [];
+let history = JSON.parse(localStorage.getItem('nova-chat-history') || '[]');
+function saveHistory(){ localStorage.setItem('nova-chat-history', JSON.stringify(history)); }
 function status(msg, error=false){$('status').textContent=msg;$('status').className=error?'status error':'status';}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.tab,.page').forEach(x=>x.classList.remove('active'));
  b.classList.add('active');$(b.dataset.page).classList.add('active');
 }));
 function addBubble(text, role){const box=document.createElement('div');box.className='bubble '+role;box.textContent=text;$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;return box;}
+history.forEach(message => addBubble(message.content, message.role));
 async function ask(messages, system){return window.nova.chat({messages,system});}
 $('chatForm').addEventListener('submit',async e=>{
  e.preventDefault();const text=$('chatInput').value.trim();if(!text)return;
- $('chatInput').value='';document.querySelector('.welcome')?.remove();addBubble(text,'user');history.push({role:'user',content:text});
+ $('chatInput').value='';document.querySelector('.welcome')?.remove();addBubble(text,'user');history.push({role:'user',content:text});saveHistory();
  const wait=addBubble('Nova denkt na…','assistant');
- try{const answer=await ask(history);wait.textContent=answer;history.push({role:'assistant',content:answer});}
- catch(err){wait.textContent='Fout: '+err.message;}
+ try{const answer=await ask(history);wait.textContent=answer;history.push({role:'assistant',content:answer});saveHistory();}
+ catch(err){wait.textContent='Fout: '+err.message;history.push({role:'assistant',content:'Fout: '+err.message});saveHistory();}
 });
 $('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatForm').requestSubmit();}});
 $('writeBtn').addEventListener('click',async()=>{
