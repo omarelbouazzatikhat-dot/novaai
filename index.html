@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova AI</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="titlebar">
+    <div class="brand"><span class="orb">✦</span><b>Nova AI</b><small>DESKTOP</small></div>
+    <div class="drag">Chat · Auto Write · Browser</div>
+    <div class="window-actions">
+      <button id="hide" title="Verbergen (Ctrl+Shift+Space)">◌</button>
+      <button id="min">—</button><button id="close">×</button>
+    </div>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-page="chat">✦ Chat</button>
+    <button class="tab" data-page="write">✎ Auto Write</button>
+    <button class="tab" data-page="browser">◎ Browser</button>
+    <button class="tab" data-page="settings">⚙ Instellingen</button>
+  </nav>
+  <main>
+    <section id="chat" class="page active">
+      <div class="messages" id="messages"><div class="welcome"><div class="big-orb">✦</div><h1>Waarmee kan ik je helpen?</h1><p>Stel een vraag of begin een nieuw gesprek.</p></div></div>
+      <form id="chatForm" class="composer"><textarea id="chatInput" placeholder="Typ je bericht..." rows="2"></textarea><button class="send">➤</button></form>
+      <div class="hint">Enter = verzenden · Shift+Enter = nieuwe regel</div>
+    </section>
+    <section id="write" class="page">
+      <div class="page-head"><h1>Auto Write</h1><p>Geef een opdracht en laat Nova een tekst schrijven.</p></div>
+      <label>Wat moet Nova schrijven?</label><textarea id="writePrompt" class="large-input" placeholder="Bijvoorbeeld: schrijf een korte, vriendelijke e-mail aan mijn leerkracht..."></textarea>
+      <div class="row"><select id="writeStyle"><option>Normaal</option><option>Professioneel</option><option>Informeel</option><option>Kort en eenvoudig</option></select><button id="writeBtn" class="primary">✦ Schrijf tekst</button></div>
+      <label>Resultaat</label><textarea id="writeResult" class="large-input result" placeholder="Je tekst verschijnt hier..."></textarea>
+      <button id="copyWrite" class="secondary">Kopieer tekst</button>
+    </section>
+    <section id="browser" class="page browser-page">
+      <div class="browserbar"><button id="back">←</button><button id="forward">→</button><button id="reload">↻</button><input id="url" value="https://www.google.com" placeholder="Voer een website in"><button id="go" class="primary">Ga</button></div>
+      <webview id="webview" src="https://www.google.com" allowpopups></webview>
+      <p class="browser-note">Sommige websites blokkeren weergave in ingebouwde browsers.</p>
+    </section>
+    <section id="settings" class="page">
+      <div class="page-head"><h1>Instellingen</h1><p>Stel Nova AI in zoals jij wilt.</p></div>
+      <label>OpenAI API-key</label><div class="row"><input id="apiKey" type="password" placeholder="sk-..."><button id="saveKey" class="primary">Opslaan</button></div><p class="small">Je key wordt lokaal opgeslagen via de beveiligde opslag van Windows waar beschikbaar. API-gebruik kan geld kosten.</p>
+      <div class="setting"><div><b>Venstertransparantie</b><p>Maak Nova doorzichtig.</p></div><input id="opacity" type="range" min="35" max="100" value="100"></div>
+      <div class="setting"><div><b>Altijd bovenaan</b><p>Nova blijft boven andere vensters.</p></div><input id="top" type="checkbox"></div>
+      <div class="setting"><div><b>Venster verbergen</b><p>Sneltoets: Ctrl + Shift + Spatie</p></div><button id="hide2" class="secondary">Verbergen</button></div>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+</div>
+<script src="renderer.js"></script>
+</body></html>
