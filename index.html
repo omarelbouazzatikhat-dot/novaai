@@ -2,51 +2,73 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nova AI</title><link rel="stylesheet" href="style.css">
+<title>NovaAI Workspace</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="shell">
   <header class="titlebar">
-    <div class="brand"><span class="orb">✦</span><b>Nova AI</b><small>DESKTOP</small></div>
-    <div class="drag">Chat · Auto Write · Browser</div>
+    <div class="brand"><span class="orb">✦</span><b>NovaAI</b><small>WORKSPACE</small></div>
+    <div class="drag">AI Chat · Browse · Duel</div>
     <div class="window-actions">
       <button id="hide" title="Verbergen (Ctrl+Shift+Space)">◌</button>
-      <button id="min">—</button><button id="close">×</button>
+      <button id="min" title="Minimaliseren">—</button><button id="close" title="Sluiten">×</button>
     </div>
   </header>
-  <nav class="tabs">
-    <button class="tab active" data-page="chat">✦ Chat</button>
-    <button class="tab" data-page="write">✎ Auto Write</button>
-    <button class="tab" data-page="browser">◎ Browser</button>
-    <button class="tab" data-page="settings">⚙ Instellingen</button>
-  </nav>
-  <main>
-    <section id="chat" class="page active">
-      <div class="messages" id="messages"><div class="welcome"><div class="big-orb">✦</div><h1>Waarmee kan ik je helpen?</h1><p>Stel een vraag of begin een nieuw gesprek.</p></div></div>
-      <form id="chatForm" class="composer"><textarea id="chatInput" placeholder="Typ je bericht..." rows="2"></textarea><button class="send">➤</button></form>
-      <div class="hint">Enter = verzenden · Shift+Enter = nieuwe regel</div>
-    </section>
-    <section id="write" class="page">
-      <div class="page-head"><h1>Auto Write</h1><p>Geef een opdracht en laat Nova een tekst schrijven.</p></div>
-      <label>Wat moet Nova schrijven?</label><textarea id="writePrompt" class="large-input" placeholder="Bijvoorbeeld: schrijf een korte, vriendelijke e-mail aan mijn leerkracht..."></textarea>
-      <div class="row"><select id="writeStyle"><option>Normaal</option><option>Professioneel</option><option>Informeel</option><option>Kort en eenvoudig</option></select><button id="writeBtn" class="primary">✦ Schrijf tekst</button></div>
-      <label>Resultaat</label><textarea id="writeResult" class="large-input result" placeholder="Je tekst verschijnt hier..."></textarea>
-      <button id="copyWrite" class="secondary">Kopieer tekst</button>
-    </section>
-    <section id="browser" class="page browser-page">
-      <div class="browserbar"><button id="back">←</button><button id="forward">→</button><button id="reload">↻</button><input id="url" value="https://www.google.com" placeholder="Voer een website in"><button id="go" class="primary">Ga</button></div>
-      <webview id="webview" src="https://www.google.com" allowpopups></webview>
-      <p class="browser-note">Sommige websites blokkeren weergave in ingebouwde browsers.</p>
-    </section>
-    <section id="settings" class="page">
-      <div class="page-head"><h1>Instellingen</h1><p>Stel Nova AI in zoals jij wilt.</p></div>
-      <label>OpenAI API-key</label><div class="row"><input id="apiKey" type="password" placeholder="sk-..."><button id="saveKey" class="primary">Opslaan</button></div><p class="small">Je key wordt lokaal opgeslagen via de beveiligde opslag van Windows waar beschikbaar. API-gebruik kan geld kosten.</p>
-      <div class="setting"><div><b>Venstertransparantie</b><p>Maak Nova doorzichtig.</p></div><input id="opacity" type="range" min="35" max="100" value="100"></div>
-      <div class="setting"><div><b>Altijd bovenaan</b><p>Nova blijft boven andere vensters.</p></div><input id="top" type="checkbox"></div>
-      <div class="setting"><div><b>Venster verbergen</b><p>Sneltoets: Ctrl + Shift + Spatie</p></div><button id="hide2" class="secondary">Verbergen</button></div>
-      <p id="status" class="status"></p>
-    </section>
-  </main>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <button class="tab active" data-page="chat"><span>✦</span> AI Chat</button>
+      <button class="tab" data-page="browse"><span>◎</span> Browse</button>
+      <button class="tab" data-page="duel"><span>⚔</span> AI Duel</button>
+      <div class="sidebar-spacer"></div>
+      <button class="tab" data-page="settings"><span>⚙</span> Instellingen</button>
+      <div class="side-foot">NOVA AI · DESKTOP</div>
+    </aside>
+    <main>
+      <section id="chat" class="page active">
+        <div class="topline"><div><div class="eyebrow">PERSOONLIJKE AI WORKSPACE</div><h1>AI Chat</h1><p>Chat met verschillende AI-modellen vanuit één venster.</p></div>
+          <select id="chatModel" class="model-select"><option value="openai/gpt-4o-mini">GPT-4o mini</option><option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku</option><option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash</option><option value="deepseek/deepseek-chat">DeepSeek Chat</option><option value="openai/gpt-4o">GPT-4o</option></select>
+        </div>
+        <div class="messages" id="messages"><div class="welcome"><div class="big-orb">✦</div><h2>Waarmee kan ik je helpen?</h2><p>Kies een model en begin een gesprek.</p></div></div>
+        <form id="chatForm" class="composer"><textarea id="chatInput" placeholder="Vraag NovaAI iets..." rows="2"></textarea><button class="send">Verstuur ↗</button></form>
+        <div class="hint">Enter = verzenden · Shift+Enter = nieuwe regel</div>
+      </section>
+      <section id="browse" class="page browser-page">
+        <div class="topline"><div><div class="eyebrow">WEB</div><h1>Browse</h1><p>Open websites en zoek informatie in het ingebouwde browservenster.</p></div></div>
+        <div class="browserbar"><button id="back">←</button><button id="forward">→</button><button id="reload">↻</button><input id="url" value="https://www.google.com" placeholder="Zoek of voer een website in"><button id="go" class="primary">Ga</button></div>
+        <webview id="webview" src="https://www.google.com" allowpopups></webview>
+      </section>
+      <section id="duel" class="page">
+        <div class="topline"><div><div class="eyebrow">MODELVERGELIJKING</div><h1>AI Duel</h1><p>Stel dezelfde vraag aan twee modellen en vergelijk de antwoorden.</p></div></div>
+        <div class="duel-models">
+          <label>Model A<select id="modelA"><option value="openai/gpt-4o-mini">GPT-4o mini</option><option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku</option><option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash</option><option value="deepseek/deepseek-chat">DeepSeek Chat</option></select></label>
+          <label>Model B<select id="modelB"><option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash</option><option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku</option><option value="openai/gpt-4o-mini">GPT-4o mini</option><option value="deepseek/deepseek-chat">DeepSeek Chat</option></select></label>
+        </div>
+        <textarea id="duelPrompt" class="large-input" placeholder="Typ hier je vraag voor beide AI-modellen..."></textarea>
+        <button id="duelBtn" class="primary duel-run">⚔ Vergelijk antwoorden</button>
+        <div class="duel-results">
+          <article class="answer-card"><div class="answer-head"><b>MODEL A</b><span id="labelA">GPT-4o mini</span></div><div id="answerA" class="answer-body muted">Het antwoord verschijnt hier.</div></article>
+          <article class="answer-card"><div class="answer-head"><b>MODEL B</b><span id="labelB">Gemini 2.0 Flash</span></div><div id="answerB" class="answer-body muted">Het antwoord verschijnt hier.</div></article>
+        </div>
+      </section>
+      <section id="settings" class="page">
+        <div class="topline"><div><div class="eyebrow">VOORKEUREN</div><h1>Instellingen</h1><p>Verbind je AI-provider en pas het bureaubladvenster aan.</p></div></div>
+        <div class="settings-card">
+          <h3>AI-provider</h3><p>Gebruik één OpenRouter-key om verschillende AI-modellen te proberen.</p>
+          <label>OpenRouter API-key</label><div class="key-row"><input id="apiKey" type="password" placeholder="Plak je OpenRouter-key hier"><button id="saveKey" class="primary">Opslaan</button></div>
+          <p class="small">Maak een key via <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>. Je key wordt lokaal versleuteld opgeslagen. Sommige modellen en API-verzoeken kunnen kosten.</p>
+        </div>
+        <div class="settings-card">
+          <h3>Desktop-overlay</h3>
+          <div class="setting"><div><b>Altijd bovenaan</b><p>Houd NovaAI boven andere gewone vensters.</p></div><input id="top" type="checkbox"></div>
+          <div class="setting"><div><b>Venstertransparantie</b><p>Pas de doorzichtigheid aan.</p></div><input id="opacity" type="range" min="45" max="100" value="100"></div>
+          <div class="setting"><div><b>Snel verbergen</b><p>Ctrl + Shift + Spatie</p></div><button id="hide2" class="secondary">Verbergen</button></div>
+          <p class="small">De overlay is een normaal zichtbaar Windows-venster. Altijd bovenaan betekent niet dat het boven beveiligde of systeemvensters kan blijven.</p>
+        </div>
+        <p id="status" class="status"></p>
+      </section>
+    </main>
+  </div>
 </div>
 <script src="renderer.js"></script>
 </body></html>
