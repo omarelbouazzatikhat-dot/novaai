@@ -7,17 +7,15 @@ const keyFile = () => path.join(app.getPath('userData'), 'api-key.bin');
 
 function readKey() {
   try {
-    const data = fs.readFileSync(keyFile());
-    return safeStorage.isEncryptionAvailable()
-      ? safeStorage.decryptString(data)
-      : data.toString('utf8');
+    if (!safeStorage.isEncryptionAvailable()) return '';
+    return safeStorage.decryptString(fs.readFileSync(keyFile()));
   } catch { return ''; }
 }
 function saveKey(key) {
-  const data = safeStorage.isEncryptionAvailable()
-    ? safeStorage.encryptString(key)
-    : Buffer.from(key, 'utf8');
-  fs.writeFileSync(keyFile(), data);
+  if (!safeStorage.isEncryptionAvailable()) {
+    throw new Error('Beveiligde opslag is niet beschikbaar. Controleer je Windows-account.');
+  }
+  fs.writeFileSync(keyFile(), safeStorage.encryptString(key));
 }
 
 function createWindow() {
@@ -43,7 +41,12 @@ app.whenReady().then(() => {
 app.on('will-quit', () => globalShortcut.unregisterAll());
 
 ipcMain.handle('key:get', () => readKey());
-ipcMain.handle('key:save', (_e, key) => { saveKey(String(key || '').trim()); return true; });
+ipcMain.handle('key:save', (_e, key) => {
+  const value = String(key || '').trim();
+  if (!value) throw new Error('Vul eerst je API-key in.');
+  saveKey(value);
+  return true;
+});
 ipcMain.handle('window:opacity', (_e, value) => {
   if (win) win.setOpacity(Math.max(0.35, Math.min(1, Number(value))));
 });
@@ -55,12 +58,17 @@ ipcMain.handle('window:close', () => { if (win) win.close(); });
 ipcMain.handle('ai:chat', async (_e, { messages, system }) => {
   const key = readKey();
   if (!key) throw new Error('Vul eerst je OpenAI API-key in bij Instellingen.');
+  if (!Array.isArray(messages)) throw new Error('Ongeldige chatberichten.');
+  const safeMessages = messages.slice(-40).map(message => ({
+    role: ['user', 'assistant'].includes(message.role) ? message.role : 'user',
+    content: String(message.content || '').slice(0, 20000)
+  }));
   const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model: 'gpt-4o-mini',
-      messages: [{ role: 'system', content: system || 'Je bent Nova AI, een behulpzame assistent.' }, ...messages],
+      messages: [{ role: 'system', content: String(system || 'Je bent Nova AI, een behulpzame assistent.') }, ...safeMessages],
       temperature: 0.7
     })
   });
