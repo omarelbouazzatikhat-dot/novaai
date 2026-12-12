@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111426"><title>NovaAI</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><span class="star">✦</span><div><b>NovaAI</b><small>AI ASSISTANT</small></div></div><a class="github" href="https://github.com/omarelbouazzatikhat-dot/novaai" target="_blank" rel="noopener">GitHub ↗</a></header>
+<nav><button class="tab active" data-tab="chat">✦ Chat</button><button class="tab" data-tab="write">✎ Auto Write</button><button class="tab" data-tab="settings">⚙ Instellingen</button></nav>
+<main>
+<section id="chat" class="page active"><div id="messages" class="messages"><div class="welcome"><div class="big">✦</div><h1>Waarmee kan ik je helpen?</h1><p>Je persoonlijke AI-assistent.</p></div></div><form id="chat-form"><textarea id="prompt" rows="2" placeholder="Typ je bericht..." required></textarea><button class="send" aria-label="Verzenden">➤</button></form><p class="hint">Enter = verzenden · Shift + Enter = nieuwe regel</p></section>
+<section id="write" class="page"><h1>Auto Write</h1><p class="muted">Geef een opdracht en NovaAI schrijft de tekst.</p><label for="write-prompt">Wat moet NovaAI schrijven?</label><textarea id="write-prompt" class="large" placeholder="Bijvoorbeeld: schrijf een korte e-mail..."></textarea><div class="controls"><select id="style"><option>Normaal</option><option>Professioneel</option><option>Informeel</option><option>Kort en eenvoudig</option></select><button id="write-button" class="primary">✦ Schrijf tekst</button></div><label for="result">Resultaat</label><textarea id="result" class="large output" placeholder="Je tekst verschijnt hier..."></textarea><button id="copy" class="secondary">Kopieer tekst</button></section>
+<section id="settings" class="page"><h1>Instellingen</h1><p class="muted">Voer je eigen OpenAI API-key in. Je key blijft alleen in het geheugen van dit browsertabblad en wordt niet naar GitHub opgeslagen.</p><label for="api-key">OpenAI API-key</label><div class="controls"><input id="api-key" type="password" autocomplete="off" placeholder="sk-..."><button id="save-key" class="primary">Activeren</button></div><p id="key-status" class="status">Geen API-key actief.</p><p class="warning">Let op: API-gebruik kan geld kosten. Deel je API-key met niemand. Gebruik deze website alleen via je eigen vertrouwde link.</p><button id="clear-history" class="secondary">Wis chatgeschiedenis</button></section>
+</main><footer>NovaAI · Webversie · Powered by OpenAI API</footer>
+</div><script src="./app.js"></script>
+</body></html>
