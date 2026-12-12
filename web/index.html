@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101322"><title>Nova AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="logo">✦</span><div><b>Nova AI</b><small>WEB ASSISTANT</small></div></div>
+  <button class="new-chat" id="newChat">＋ Nieuw gesprek</button>
+  <nav>
+    <button class="nav active" data-page="chat">✦ <span>Chat</span></button>
+    <button class="nav" data-page="write">✎ <span>Auto Write</span></button>
+    <button class="nav" data-page="browser">◎ <span>Web zoeken</span></button>
+  </nav>
+  <div class="side-bottom"><div class="key-state"><i id="keyDot"></i><span id="keyState">API-key niet ingesteld</span></div><button class="nav" data-page="settings">⚙ <span>Instellingen</span></button></div>
+</aside>
+<main class="main">
+<header><div class="mobile-brand"><span class="logo">✦</span> Nova AI</div><div class="header-label" id="headerLabel">Chat</div><a href="https://github.com/omarelbouazzatikhat-dot/novaai" target="_blank" rel="noopener">GitHub ↗</a></header>
+<section id="chat" class="page active">
+ <div class="chat-area" id="messages"><div class="welcome"><div class="welcome-logo">✦</div><h1>Waarmee kan ik je helpen?</h1><p>Vraag Nova AI iets of begin met schrijven.</p><div class="suggestions"><button data-prompt="Leg dit eenvoudig uit: ">Leg iets uit</button><button data-prompt="Help me met mijn huiswerk: ">Huiswerkhulp</button><button data-prompt="Geef me ideeën voor: ">Ideeën bedenken</button></div></div></div>
+ <form id="chatForm" class="composer"><textarea id="chatInput" rows="1" placeholder="Stuur een bericht naar Nova AI..." required></textarea><button class="send" aria-label="Verzenden">➤</button></form><p class="disclaimer">Nova AI kan fouten maken. Controleer belangrijke informatie.</p>
+</section>
+<section id="write" class="page">
+ <div class="content"><div class="eyebrow">SCHRIJFASSISTENT</div><h1>Auto Write</h1><p class="muted">Geef Nova een opdracht en kies de schrijfstijl.</p>
+ <label for="writePrompt">Wat moet Nova schrijven?</label><textarea id="writePrompt" class="field big" placeholder="Bijvoorbeeld: schrijf een korte e-mail aan mijn leerkracht..."></textarea>
+ <div class="controls"><select id="writeStyle"><option>Normaal</option><option>Professioneel</option><option>Informeel</option><option>Kort en eenvoudig</option></select><button class="primary" id="writeBtn">✦ Schrijf tekst</button></div>
+ <label for="writeResult">Resultaat</label><textarea id="writeResult" class="field output" placeholder="Je tekst verschijnt hier..."></textarea><button class="secondary" id="copyWrite">Kopieer tekst</button></div>
+</section>
+<section id="browser" class="page"><div class="content"><div class="eyebrow">INTERNET</div><h1>Web zoeken</h1><p class="muted">Zoek iets op het internet. Websites openen in een nieuw tabblad.</p><form id="searchForm" class="searchbar"><input id="searchInput" placeholder="Zoek op het internet..." required><button class="primary">Zoeken ↗</button></form><div class="quick-links"><a href="https://www.google.com" target="_blank" rel="noopener">Google ↗</a><a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia ↗</a><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube ↗</a></div><p class="muted note">Websites kunnen het insluiten in andere apps blokkeren. Daarom opent Nova ze rechtstreeks in een nieuw tabblad.</p></div></section>
+<section id="settings" class="page"><div class="content"><div class="eyebrow">VOORKEUREN</div><h1>Instellingen</h1><p class="muted">Verbind Nova AI met je OpenAI API-key.</p>
+ <label for="apiKey">OpenAI API-key</label><div class="key-row"><input id="apiKey" class="field" type="password" placeholder="sk-..." autocomplete="off"><button id="toggleKey" class="secondary" type="button">Toon</button></div>
+ <div class="notice"><b>Privacy:</b> je API-key wordt niet naar Nova's server gestuurd of opgeslagen. Hij blijft alleen tijdelijk in het geheugen van dit browsertabblad. Bij verversen of sluiten moet je hem opnieuw invoeren.</div>
+ <button class="primary" id="saveKey">API-key gebruiken</button><p id="status" role="status"></p><p class="muted note">Je hebt een API-key en voldoende API-tegoed nodig. API-gebruik kan geld kosten. Deel je key met niemand.</p>
+ </div></section>
+</main></div>
+<script src="app.js"></script>
+</body></html>
